@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:jaxrs="http://cxf.apache.org/jaxrs"
+       xmlns="http://www.springframework.org/schema/beans"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://cxf.apache.org/jaxrs http://cxf.apache.org/schemas/jaxrs.xsd">
+
+    <jaxrs:server id="patientService" address="/patientservice">
+        <jaxrs:serviceBeans>
+            <ref bean="serviceBean"/>
+        </jaxrs:serviceBeans>
+        <jaxrs:providers>
+            <ref bean='jsonProvider'/>
+        </jaxrs:providers>
+  <!--      <jaxrs:features>
+            <ref bean="openApiFeature"/>
+        </jaxrs:features>-->
+    </jaxrs:server>
+<!--    <bean id="openApiFeature" class="org.apache.cxf.jaxrs.swagger.Swagger2Feature">
+        <property name="resourcePackage" value="com.scjp.client.restwsswaggerapi.service"/>
+
+    </bean>-->
+    <bean id="serviceBean"
+          class="com.scjp.client.restwsswaggerapi.service.PatientServiceImpl"/>
+
+    <bean id="jsonProvider" class="com.fasterxml.jackson.jakarta.rs.json.JacksonJsonProvider"/>
+
+</beans>
